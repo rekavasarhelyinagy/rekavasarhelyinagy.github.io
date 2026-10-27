@@ -1,0 +1,66 @@
+---
+import divider from '../assets/home/divider.svg';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+import { useTranslations, type Lang, defaultLang } from '../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+---
+
+<section id="projects" class="projects">
+	<h2>{t('projects.title')}</h2>
+	<img src={divider.src} width={divider.width} height={divider.height} alt="" class="divider" />
+	<div class="grid">
+		{projects.map((project) => <ProjectCard project={project} />)}
+	</div>
+</section>
+
+<style>
+	.projects {
+		position: relative;
+		max-width: var(--content-max);
+		margin: 0 auto;
+		padding: 87px 0 120px;
+	}
+
+	h2 {
+		margin: 0 0 16px;
+		font-family: var(--font-heading);
+		font-weight: 400;
+		font-size: 40px;
+	}
+
+	.divider {
+		width: 100%;
+		height: 2px;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 32px 40px;
+		padding: 57px 21px 0;
+	}
+
+	@media (max-width: 1182px) {
+		.projects {
+			margin: 0 var(--gutter);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.projects {
+			padding: 48px 0 80px;
+		}
+
+		h2 {
+			font-size: 32px;
+		}
+
+		.grid {
+			grid-template-columns: 1fr;
+			padding: 32px 0 0;
+		}
+	}
+</style>

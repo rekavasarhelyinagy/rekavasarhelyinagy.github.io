@@ -1,0 +1,74 @@
+---
+interface Props {
+	chip: string;
+	chipTone?: 'accent' | 'neutral';
+	title: string;
+}
+
+const { chip, chipTone = 'accent', title } = Astro.props;
+---
+
+<div class="intro">
+	<div>
+		<span class:list={['chip', chipTone]}>{chip}</span>
+		<h2 class="h-section">{title}</h2>
+	</div>
+	<p><slot /></p>
+</div>
+
+<style>
+	.intro {
+		display: grid;
+		grid-template-columns: 576px 1fr;
+		gap: 0;
+	}
+
+	.chip {
+		display: inline-block;
+		margin-bottom: 11px;
+		padding: 4px 12px;
+		border-radius: 999px;
+		font-weight: 600;
+		font-size: 11px;
+		line-height: 1.5;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.accent {
+		background: var(--cs-accent-bg);
+		color: var(--cs-accent-text);
+	}
+
+	.neutral {
+		background: var(--cs-chip);
+		color: var(--cs-text-2);
+	}
+
+	h2 {
+		max-width: 520px;
+		font-size: 44px;
+	}
+
+	p {
+		margin: 44px 0 0;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 1100px) {
+		.intro {
+			grid-template-columns: 1fr;
+		}
+
+		p {
+			margin-top: 16px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		h2 {
+			font-size: 32px;
+		}
+	}
+</style>

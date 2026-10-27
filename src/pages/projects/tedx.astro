@@ -1,0 +1,571 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import Placeholder from '../../components/case-study/Placeholder.astro';
+import SectionIntro from '../../components/case-study/SectionIntro.astro';
+import StepCard from '../../components/case-study/StepCard.astro';
+import { useTranslations } from '../../i18n/ui';
+
+import lanyard from '../../assets/projects/tedx/lanyard.jpg';
+import hoodies from '../../assets/projects/tedx/hoodies.jpg';
+import mallScreen from '../../assets/projects/tedx/mall-screen.jpg';
+import booklet from '../../assets/projects/tedx/booklet.jpg';
+import buildingBanner from '../../assets/projects/tedx/building-banner.png';
+import instagram from '../../assets/projects/tedx/instagram.png';
+
+const t = useTranslations('en');
+
+const overview = [
+	{ label: 'My role', value: 'Graphic designer' },
+	{ label: 'Team', value: '[N] designers, 2 heads of design' },
+	{ label: 'Timeline', value: '2025 July – Nov' },
+	{ label: 'Tools', value: 'Figma, Illustrator, Photoshop, After Effects' },
+];
+
+// "In real life" collage. Positions are the Figma frame's pixel values
+// (relative to a 1200 × 643 box) and get converted to percentages so the
+// collage scales with the page. `crop` repeats Figma's image crop.
+interface CollageItem {
+	src: ImageMetadata;
+	alt: string;
+	x: number;
+	y: number;
+	w: number;
+	h: number;
+	crop?: { w: number; h: number; left: number; top: number };
+}
+
+const COLLAGE_W = 1200;
+const COLLAGE_H = 643;
+
+const collage: CollageItem[] = [
+	{ src: booklet, alt: 'Printed TEDxJU booklet cover with the pixelated red X', x: 576, y: 20, w: 216, h: 272 },
+	{ src: buildingBanner, alt: 'Large TEDxJU banner on a brick building', x: 924, y: 13, w: 276, h: 367, crop: { w: 114.02, h: 114.43, left: -14, top: -14.43 } },
+	{ src: instagram, alt: 'The TEDxJönköping University Instagram profile with the logo as profile picture', x: 260, y: 44, w: 229, h: 148 },
+	{ src: lanyard, alt: 'TEDx team lanyard and badge', x: -12, y: 221, w: 180, h: 218 },
+	{ src: hoodies, alt: 'Two team members wearing Redefining Limits hoodies', x: 187, y: 235, w: 265, h: 323, crop: { w: 112.68, h: 163.58, left: -8.3, top: -4.72 } },
+	{ src: mallScreen, alt: 'Redefining Limits ad on a big screen in a shopping centre', x: 471, y: 311, w: 439, h: 332, crop: { w: 119.4, h: 210.66, left: -11.08, top: -52.5 } },
+];
+
+const pct = (v: number, total: number) => `${(v / total) * 100}%`;
+
+const moreProjects = [
+	{ title: 'RehabSkinCare Webshop', tags: 'Web Design · Web Development', placeholder: 'img/p-rehab' },
+	{ title: 'Designing Loading Screens', tags: 'UX Research · User Testing', placeholder: 'img/p-loading' },
+	{ title: 'PlanDoc UI', tags: 'UI Design · Website Redesign', placeholder: 'img/p-plandoc' },
+];
+---
+
+<CaseStudyLayout
+	title="TEDxJU: Redefining Limits – Réka"
+	description="I co-designed the event logo and created branded materials for Jönköping's first-ever TEDx conference."
+>
+	<!-- Hero -->
+	<section class="wrap hero">
+		<a href="/#projects" class="back">{t('case.back')}</a>
+		<p class="eyebrow">Case study · Event branding · 2025</p>
+		<h1>TEDxJU: Redefining Limits</h1>
+		<p class="lede">
+			I co-designed the event logo and created branded materials for Jönköping's first-ever TEDx conference.
+		</p>
+		<Placeholder label="img/hero" height={594} class="hero-media" />
+
+		<dl class="overview">
+			{
+				overview.map((item) => (
+					<div>
+						<dt>{item.label}</dt>
+						<dd>{item.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		<div class="takeaway">
+			<p class="takeaway-label">Key takeaway</p>
+			<p>
+				Designing inside a large, cross-functional team on a fixed deadline: from shaping the event logo through
+				voting rounds to delivering 8+ formats, print to digital.
+			</p>
+		</div>
+	</section>
+
+	<!-- Brief + role -->
+	<section class="wrap two-col">
+		<div>
+			<h2 class="h-section">The brief</h2>
+			<p class="body">
+				A student team built TEDxJU from scratch, and every touchpoint needed one consistent look. The theme was
+				“Redefining Limits”: a red object stands for a limit, and pixelating it shows that limit being redefined.
+			</p>
+			<Placeholder label="img/symbols" height={227} />
+		</div>
+		<div>
+			<h2 class="h-section">My role</h2>
+			<p class="body">
+				I co-designed the event logo with a design partner and created branded materials, from mockups and print to
+				animated screens, while keeping them true to the heads of design's concept.
+			</p>
+			<figure>
+				<Placeholder label="img/team" height={400} />
+				<figcaption class="caption">The TEDxJU design team at the event.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<!-- Logo process -->
+	<section class="band band-surface">
+		<div class="wrap">
+			<SectionIntro chip="My work · with a design partner" title="Designing the event logo">
+				The challenge: one mark that carries TEDx, this year’s theme and works well from a 32 px profile picture to a
+				building-sized banner.
+			</SectionIntro>
+
+			<div class="cards-3">
+				<StepCard title="Find a texture for the X" placeholder="img/moodboard">
+					15+ materials tested. The team voted for rock: a literal limit to break.
+				</StepCard>
+				<StepCard title="Make it work half-pixelated" placeholder="img/step2">
+					The half-dissolved state is the brand image, so every version was judged on that.
+				</StepCard>
+				<StepCard title="Final Logo" placeholder="img/final">
+					The winning version gives the X depth, so it reads as a 3D sculpture.
+				</StepCard>
+			</div>
+
+			<div class="collage" style={{ '--ar': `${COLLAGE_W} / ${COLLAGE_H}` }}>
+				<h3 class="h-card collage-label">In real life</h3>
+				{
+					collage.map((item) => (
+						<div
+							class="collage-item"
+							style={{
+								left: pct(item.x, COLLAGE_W),
+								top: pct(item.y, COLLAGE_H),
+								width: pct(item.w, COLLAGE_W),
+								height: pct(item.h, COLLAGE_H),
+								'--item-ar': `${item.w} / ${item.h}`,
+							}}
+						>
+							<Image
+								src={item.src}
+								alt={item.alt}
+								widths={[400, 800]}
+								sizes="(max-width: 768px) 50vw, 440px"
+								class={item.crop ? 'cropped' : 'filled'}
+								style={
+									item.crop && {
+										width: `${item.crop.w}%`,
+										height: `${item.crop.h}%`,
+										left: `${item.crop.left}%`,
+										top: `${item.crop.top}%`,
+									}
+								}
+							/>
+						</div>
+					))
+				}
+				<p class="caption collage-caption" style={{ left: pct(201, COLLAGE_W), top: pct(571, COLLAGE_H) }}>
+					The TEDxJU design team at the event.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Speaker reveals -->
+	<section class="band">
+		<div class="wrap">
+			<SectionIntro chip="Teamwork · [my part]" chipTone="neutral" title="Designing the speaker reveals">
+				The challenge: announce 10 very different speakers so that every post feels personal, yet the feed reads as one
+				event. My part: [what you designed].
+			</SectionIntro>
+
+			<div class="cards-3">
+				<StepCard eyebrow="01 · Frame" title="A pixelated rock frame" placeholder="img/speaker-frame">
+					Each portrait sits in the rocky red frame from the logo, dissolving into pixels to tie every post to the theme.
+				</StepCard>
+				<StepCard eyebrow="02 · Symbol" title="One symbol per speaker" placeholder="img/speaker-symbols">
+					A red object linked to each story or talk, like a graduation cap for an educator.
+				</StepCard>
+				<StepCard eyebrow="03 · System" title="One template, ten posts" placeholder="img/speaker-template">
+					A shared layout, type and palette, so the Instagram feed reads as one coherent series.
+				</StepCard>
+			</div>
+
+			<h3 class="h-card irl-label">In real life</h3>
+			<div class="cards-2">
+				<figure>
+					<Placeholder label="img/speaker-feed" height={440} />
+					<figcaption class="caption">The posts on Instagram, as a single post and as a feed.</figcaption>
+				</figure>
+				<figure>
+					<Placeholder label="img/speaker-booklet" height={440} />
+					<figcaption class="caption">The same frames and symbols reused on the booklet’s speaker pages.</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<!-- What I learned -->
+	<section class="band band-learned">
+		<div class="wrap learned">
+			<h2 class="h-section">What I learned</h2>
+			<p>
+				My first large cross-functional team. I learned to take feedback through voting rounds, defend design decisions,
+				and deliver many formats on one fixed deadline. [Add one specific lesson in your own words.]
+			</p>
+		</div>
+	</section>
+
+	<!-- Credits + more projects -->
+	<section class="band-surface more">
+		<div class="wrap">
+			<p class="caption credits">
+				Credits: Heads of design [Names] · Logo partner [Name] · Design team [Names] · Photography [Name]
+			</p>
+			<h2 class="h-section">{t('case.more')}</h2>
+			<div class="cards-3 more-grid">
+				{
+					moreProjects.map((p) => (
+						<article>
+							<Placeholder label={p.placeholder} height={275} class="more-media" />
+							<h3 class="h-card">{p.title}</h3>
+							<p class="caption">{p.tags}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</CaseStudyLayout>
+
+<style>
+	/* Hero */
+	.hero {
+		padding-top: 50px;
+		padding-bottom: var(--cs-section);
+	}
+
+	.back {
+		font-weight: 600;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--cs-accent);
+		text-decoration: none;
+	}
+
+	.back:hover,
+	.back:focus-visible {
+		text-decoration: underline;
+	}
+
+	.eyebrow {
+		margin: 20px 0 0;
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 1.6;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--cs-accent);
+	}
+
+	h1 {
+		margin: 20px 0 0;
+		font-family: var(--cs-font-display);
+		font-weight: 600;
+		font-size: 88px;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.lede {
+		max-width: 760px;
+		margin: 20px 0 0;
+		font-size: 23px;
+		line-height: 1.5;
+		color: var(--cs-text-2);
+	}
+
+	.hero :global(.hero-media) {
+		margin-top: 37px;
+	}
+
+	.overview {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin: 20px 0 0;
+		border: 1px solid var(--cs-line);
+		border-radius: 18px;
+		background: var(--cs-surface);
+	}
+
+	.overview > div {
+		padding: 21px 23px;
+	}
+
+	.overview > div + div {
+		border-left: 1px solid var(--cs-line);
+	}
+
+	dt {
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 1.5;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--cs-muted);
+	}
+
+	dd {
+		margin: 4px 0 0;
+		font-weight: 500;
+		font-size: 17px;
+		line-height: 1.4;
+	}
+
+	.takeaway {
+		display: grid;
+		grid-template-columns: 172px 1fr;
+		margin-top: 20px;
+		padding: 24px 28px;
+		border-radius: 18px;
+		background: var(--cs-accent-bg);
+		line-height: 1.5;
+	}
+
+	.takeaway p {
+		margin: 0;
+		font-weight: 500;
+		font-size: 19px;
+	}
+
+	.takeaway .takeaway-label {
+		padding-top: 3px;
+		font-weight: 600;
+		font-size: 13px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--cs-accent-text);
+	}
+
+	/* Brief + role */
+	.two-col {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 48px;
+		padding-bottom: var(--cs-section);
+	}
+
+	.body {
+		margin: 16px 0 24px;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	figure {
+		margin: 0;
+	}
+
+	figcaption {
+		margin-top: 8px;
+	}
+
+	/* Bands */
+	.band {
+		padding-block: var(--cs-section);
+	}
+
+	.band-surface {
+		border-top: 1px solid var(--cs-line);
+		border-bottom: 1px solid var(--cs-line);
+		background: var(--cs-surface);
+	}
+
+	.band-learned {
+		padding-block: 80px;
+		background: var(--cs-surface-2);
+	}
+
+	.cards-3 {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		margin-top: 58px;
+	}
+
+	.cards-2 {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 24px;
+		margin-top: 20px;
+	}
+
+	.irl-label {
+		margin-top: 64px;
+	}
+
+	/* Collage */
+	.collage {
+		position: relative;
+		aspect-ratio: var(--ar);
+		margin-top: 64px;
+	}
+
+	.collage-label,
+	.collage-item,
+	.collage-caption {
+		position: absolute;
+	}
+
+	.collage-label {
+		top: 0;
+		left: 0;
+	}
+
+	.collage-item {
+		overflow: hidden;
+		border-radius: 8px;
+	}
+
+	.collage-item :global(img) {
+		max-width: none;
+	}
+
+	.collage-item :global(.filled) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.collage-item :global(.cropped) {
+		position: absolute;
+	}
+
+	.collage-caption {
+		white-space: nowrap;
+	}
+
+	/* What I learned */
+	.learned {
+		display: grid;
+		grid-template-columns: 576px 1fr;
+	}
+
+	.learned p {
+		margin: 0;
+		font-size: 19px;
+		line-height: 1.6;
+	}
+
+	/* More projects */
+	.more {
+		padding: 56px 0 var(--cs-section);
+		border-bottom: 0;
+	}
+
+	.credits {
+		padding-bottom: 32px;
+		margin-bottom: 48px;
+		border-bottom: 1px solid var(--cs-line);
+	}
+
+	.more-grid {
+		margin-top: 28px;
+	}
+
+	.more-grid :global(.more-media) {
+		margin-bottom: 12px;
+		box-shadow: inset 0 0 0 1px var(--cs-line);
+	}
+
+	@media (max-width: 1100px) {
+		h1 {
+			font-size: 64px;
+		}
+
+		.learned {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.overview {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.overview > div:nth-child(3) {
+			border-left: 0;
+		}
+
+		.overview > div:nth-child(n + 3) {
+			border-top: 1px solid var(--cs-line);
+		}
+
+		.two-col,
+		.cards-3,
+		.cards-2 {
+			grid-template-columns: 1fr;
+		}
+
+		.takeaway {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+
+		/* Collage becomes a simple two-column grid */
+		.collage {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 12px;
+			aspect-ratio: auto;
+		}
+
+		.collage-label,
+		.collage-item,
+		.collage-caption {
+			position: relative;
+			inset: auto !important;
+		}
+
+		.collage-label,
+		.collage-caption {
+			grid-column: 1 / -1;
+		}
+
+		.collage-item {
+			width: auto !important;
+			height: auto !important;
+			aspect-ratio: var(--item-ar);
+		}
+
+		.collage-caption {
+			order: 1;
+			white-space: normal;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.hero {
+			padding-top: 32px;
+		}
+
+		h1 {
+			font-size: 44px;
+		}
+
+		.lede {
+			font-size: 19px;
+		}
+
+		.overview {
+			grid-template-columns: 1fr;
+		}
+
+		.overview > div + div {
+			border-left: 0;
+			border-top: 1px solid var(--cs-line);
+		}
+	}
+</style>

@@ -1,0 +1,68 @@
+---
+import logo from '../assets/logo.svg';
+import { useTranslations, type Lang, defaultLang } from '../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+---
+
+<header class="header">
+	<nav class="nav" aria-label="Main">
+		<a href="/" class="logo">
+			<img src={logo.src} width={logo.width} height={logo.height} alt={t('nav.home')} />
+		</a>
+		<ul class="links">
+			<li><a href="/#projects">{t('nav.projects')}</a></li>
+			<li><a href="/about">{t('nav.about')}</a></li>
+			<li><a href="/contact">{t('nav.contact')}</a></li>
+		</ul>
+	</nav>
+</header>
+
+<style>
+	.header {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 10;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		gap: 26px;
+		height: 105px;
+		padding-left: 62px;
+	}
+
+	.links {
+		display: flex;
+		gap: 23px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-body);
+		font-size: 20px;
+	}
+
+	.links a {
+		text-decoration: none;
+	}
+
+	.links a:hover,
+	.links a:focus-visible {
+		color: var(--color-accent);
+	}
+
+	@media (max-width: 768px) {
+		.nav {
+			height: 72px;
+			padding-left: var(--gutter);
+			gap: 20px;
+		}
+
+		.links {
+			gap: 16px;
+			font-size: 16px;
+		}
+	}
+</style>

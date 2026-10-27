@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import heroBg from '../assets/home/hero-bg.png';
+import heroFade from '../assets/home/hero-fade.png';
+import { useTranslations, type Lang, defaultLang } from '../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+---
+
+<section class="hero">
+	<Image src={heroBg} alt="" class="bg" loading="eager" fetchpriority="high" widths={[800, 1440, 1734]} sizes="100vw" />
+	<div class="content">
+		<div class="headings">
+			<h1>{t('hero.title')}</h1>
+			<p>{t('hero.intro')}</p>
+		</div>
+		<div class="buttons">
+			<a class="btn btn-primary" href="#projects">{t('hero.cta.work')}</a>
+			<a class="btn btn-outline" href="#">{t('hero.cta.cv')}</a>
+		</div>
+	</div>
+	<Image src={heroFade} alt="" class="fade" />
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		height: 976px;
+		background: #050f1f;
+	}
+
+	.bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* Matches the crop in the Figma frame (photo sits right of the text) */
+		object-position: 90% 16%;
+	}
+
+	.fade {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		height: 110px;
+		object-fit: cover;
+		pointer-events: none;
+	}
+
+	.content {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 42px;
+		max-width: 710px;
+		padding-top: 226px;
+		margin-left: 220px;
+	}
+
+	.headings {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	h1 {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 48px;
+	}
+
+	.headings p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 24px;
+	}
+
+	.buttons {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 15px;
+	}
+
+	.btn {
+		padding: 8px 15px;
+		border: 2px solid transparent;
+		border-radius: 30px;
+		font-family: var(--font-heading);
+		font-size: 24px;
+		text-decoration: none;
+		transition: background-color 0.2s, color 0.2s;
+	}
+
+	.btn-primary {
+		background: rgb(54 223 225 / 0.8);
+		color: var(--color-accent-ink);
+	}
+
+	.btn-primary:hover,
+	.btn-primary:focus-visible {
+		background: var(--color-accent);
+	}
+
+	.btn-outline {
+		border-color: rgb(54 223 225 / 0.6);
+		color: var(--color-accent);
+	}
+
+	.btn-outline:hover,
+	.btn-outline:focus-visible {
+		background: rgb(54 223 225 / 0.15);
+	}
+
+	@media (max-width: 1100px) {
+		.content {
+			margin-left: 120px;
+			max-width: 520px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.hero {
+			height: auto;
+			min-height: 720px;
+		}
+
+		/* Darken the photo behind the text on narrow screens */
+		.hero::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(to bottom, rgb(5 15 31 / 0.85) 0%, rgb(5 15 31 / 0.6) 55%, rgb(5 15 31 / 0) 100%);
+		}
+
+		.bg {
+			object-position: 82% 30%;
+		}
+
+		.content {
+			gap: 32px;
+			margin: 0;
+			padding: 120px var(--gutter) 64px;
+		}
+
+		h1 {
+			font-size: 36px;
+		}
+
+		.headings p {
+			font-size: 18px;
+		}
+
+		.btn {
+			font-size: 20px;
+		}
+	}
+</style>

@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props {
+	project: Project;
+}
+
+const { title, category, href, image, imageAlt, placeholderColor } = Astro.props.project;
+const Wrapper = href ? 'a' : 'div';
+---
+
+<article class="card">
+	<Wrapper href={href} class="link">
+		{
+			image ? (
+				<Image src={image} alt={imageAlt ?? ''} class="media" widths={[520, 1040]} sizes="(max-width: 768px) 100vw, 521px" />
+			) : (
+				<div class="media" style={{ background: placeholderColor }} />
+			)
+		}
+		<h3>{title}</h3>
+		{category && <p>{category}</p>}
+	</Wrapper>
+</article>
+
+<style>
+	.link {
+		display: block;
+		text-decoration: none;
+	}
+
+	a.link .media {
+		transition: opacity 0.2s;
+	}
+
+	a.link:hover .media,
+	a.link:focus-visible .media {
+		opacity: 0.85;
+	}
+
+	a.link:hover h3,
+	a.link:focus-visible h3 {
+		color: var(--color-accent);
+	}
+
+	.media {
+		width: 100%;
+		aspect-ratio: 506 / 285;
+		object-fit: cover;
+	}
+
+	h3 {
+		margin: 3px 0 0;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 25px;
+	}
+
+	p {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 19px;
+	}
+</style>

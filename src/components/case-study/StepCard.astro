@@ -1,0 +1,42 @@
+---
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+	title: string;
+	placeholder: string;
+	eyebrow?: string;
+	imageHeight?: number;
+}
+
+const { title, placeholder, eyebrow, imageHeight = 288 } = Astro.props;
+---
+
+<article class="step">
+	<slot name="media">
+		<Placeholder label={placeholder} height={imageHeight} />
+	</slot>
+	{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+	<h3 class="h-card">{title}</h3>
+	<p class="text"><slot /></p>
+</article>
+
+<style>
+	.step > :global(:first-child) {
+		margin-bottom: 22px;
+	}
+
+	.eyebrow {
+		margin: -8px 0 4px;
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--cs-accent);
+	}
+
+	.text {
+		margin: 4px 0 0;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--cs-muted);
+	}
+</style>

@@ -1,0 +1,57 @@
+---
+import logo from '../../assets/logo.svg';
+import { useTranslations, type Lang, defaultLang } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+---
+
+<footer class="footer">
+	<div class="wrap inner">
+		<a href="/" class="logo">
+			<img src={logo.src} width={logo.width} height={logo.height} alt={t('nav.home')} />
+		</a>
+		<p class="caption">© {new Date().getFullYear()} Réka Vásárhelyi-Nagy</p>
+		<a href="/#projects" class="back">{t('case.backFooter')}</a>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		border-top: 1px solid var(--cs-line);
+	}
+
+	.inner {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 16px;
+		height: 90px;
+	}
+
+	.back {
+		justify-self: end;
+		font-weight: 600;
+		font-size: 14px;
+		color: var(--cs-accent);
+		text-decoration: none;
+	}
+
+	.back:hover,
+	.back:focus-visible {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 768px) {
+		.inner {
+			grid-template-columns: 1fr 1fr;
+			height: auto;
+			padding-block: 24px;
+		}
+
+		.caption {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+	}
+</style>
