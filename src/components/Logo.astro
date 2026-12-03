@@ -1,0 +1,27 @@
+---
+// The logo drawn in the current text colour, so links can recolour it on hover.
+import logo from '../assets/logo.svg';
+
+interface Props {
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span class="logo-mark" role="img" aria-label={label} style={`--logo-url: url(${logo.src}); width: ${logo.width}px; height: ${logo.height}px;`}></span>
+
+<style>
+	.logo-mark {
+		display: block;
+		background-color: currentColor;
+		-webkit-mask: var(--logo-url) center / contain no-repeat;
+		mask: var(--logo-url) center / contain no-repeat;
+		transition: background-color 0.2s;
+	}
+
+	:global(a:hover) > .logo-mark,
+	:global(a:focus-visible) > .logo-mark {
+		background-color: var(--color-accent);
+	}
+</style>

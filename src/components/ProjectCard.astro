@@ -6,60 +6,154 @@ interface Props {
 	project: Project;
 }
 
-const { title, category, href, image, imageAlt, placeholderColor } = Astro.props.project;
+const { title, labels, year, tags, href, image, imageAlt, imagePosition, placeholderColor } = Astro.props.project;
 const Wrapper = href ? 'a' : 'div';
 ---
 
-<article class="card">
+<!-- Card style follows Figma "Portfolio 2027", frame 15:433 (TEDx card = hover state) -->
+<article class="card" data-tags={tags.join(' ')}>
 	<Wrapper href={href} class="link">
-		{
-			image ? (
-				<Image src={image} alt={imageAlt ?? ''} class="media" widths={[520, 1040]} sizes="(max-width: 768px) 100vw, 521px" />
-			) : (
-				<div class="media" style={{ background: placeholderColor }} />
-			)
-		}
-		<h3>{title}</h3>
-		{category && <p>{category}</p>}
+		<div class="media-frame">
+			{
+				image ? (
+					<Image
+						src={image}
+						alt={imageAlt ?? ''}
+						class="media"
+						widths={[520, 1040]}
+						sizes="(max-width: 768px) 100vw, 504px"
+						style={imagePosition ? `object-position: ${imagePosition}` : undefined}
+					/>
+				) : (
+					<div class="media" style={{ background: placeholderColor }} />
+				)
+			}
+		</div>
+		<div class="body">
+			<h3>{title}</h3>
+			{
+				(labels.length > 0 || year) && (
+					<ul class="chips">
+						{labels.map((label) => (
+							<li class="chip">{label}</li>
+						))}
+						{year && <li class="chip chip-year">{year}</li>}
+					</ul>
+				)
+			}
+		</div>
 	</Wrapper>
 </article>
 
 <style>
+	/* One easing for lift, glow and zoom so they move together */
+	.card {
+		--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+		height: 100%;
+		border-radius: 8px;
+		background: var(--color-bg);
+		box-shadow: 0 0 15px rgb(255 255 255 / 0.48);
+		transition:
+			transform 0.4s var(--ease),
+			box-shadow 0.4s var(--ease);
+	}
+
+	/* Hover (Figma TEDx card): lifted 6px, stronger glow, image zoomed ~5% */
+	.card:hover,
+	.card:focus-within {
+		transform: translateY(-6px);
+		box-shadow: 0 0 25px rgb(255 255 255 / 0.97);
+	}
+
 	.link {
 		display: block;
+		height: 100%;
+		border-radius: 8px;
 		text-decoration: none;
 	}
 
-	a.link .media {
-		transition: opacity 0.2s;
+	.link:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
 	}
 
-	a.link:hover .media,
-	a.link:focus-visible .media {
-		opacity: 0.85;
-	}
-
-	a.link:hover h3,
-	a.link:focus-visible h3 {
-		color: var(--color-accent);
+	.media-frame {
+		overflow: hidden;
+		border-radius: 8px 8px 0 0;
 	}
 
 	.media {
+		display: block;
 		width: 100%;
-		aspect-ratio: 506 / 285;
+		aspect-ratio: 504 / 283;
 		object-fit: cover;
+		transition: transform 0.6s var(--ease);
+	}
+
+	.card:hover .media,
+	.card:focus-within .media {
+		transform: scale(1.05);
+	}
+
+	.body {
+		padding: 10px 25px 20px;
 	}
 
 	h3 {
-		margin: 3px 0 0;
+		margin: 0;
 		font-family: var(--font-heading);
-		font-weight: 700;
+		font-weight: 500;
 		font-size: 25px;
 	}
 
-	p {
-		margin: 0;
-		font-family: var(--font-heading);
-		font-size: 19px;
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 10px;
+		margin: 7px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Figma: 4px/7px padding with an inside 1px stroke, so padding here is 1px less */
+	.chip {
+		padding: 3px 6px;
+		border: 1px solid transparent;
+		border-radius: 5px;
+		background: rgb(255 255 255 / 0.85);
+		color: var(--color-bg);
+		font-family: var(--font-body);
+		font-size: 13px;
+		line-height: normal;
+	}
+
+	.chip-year {
+		border-color: rgb(255 255 255 / 0.85);
+		background: transparent;
+		color: rgb(255 255 255 / 0.85);
+	}
+
+	@media (max-width: 768px) {
+		.body {
+			padding: 10px 16px 16px;
+		}
+	}
+
+	/* No movement for people who ask their system to reduce motion */
+	@media (prefers-reduced-motion: reduce) {
+		.card,
+		.media {
+			transition: none;
+		}
+
+		.card:hover,
+		.card:focus-within {
+			transform: none;
+		}
+
+		.card:hover .media,
+		.card:focus-within .media {
+			transform: none;
+		}
 	}
 </style>

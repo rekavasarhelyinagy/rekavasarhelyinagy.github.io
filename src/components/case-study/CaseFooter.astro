@@ -1,5 +1,5 @@
 ---
-import logo from '../../assets/logo.svg';
+import Logo from '../Logo.astro';
 import { useTranslations, type Lang, defaultLang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -9,10 +9,10 @@ const t = useTranslations(lang);
 <footer class="footer">
 	<div class="wrap inner">
 		<a href="/" class="logo">
-			<img src={logo.src} width={logo.width} height={logo.height} alt={t('nav.home')} />
+			<Logo label={t('nav.home')} />
 		</a>
 		<p class="caption">© {new Date().getFullYear()} Réka Vásárhelyi-Nagy</p>
-		<a href="/#projects" class="back">{t('case.backFooter')}</a>
+		<a href="/projects" class="back">{t('case.backFooter')}</a>
 	</div>
 </footer>
 

@@ -1,5 +1,5 @@
 ---
-import logo from '../../assets/logo.svg';
+import Logo from '../Logo.astro';
 import { useTranslations, type Lang, defaultLang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -9,10 +9,10 @@ const t = useTranslations(lang);
 <header class="nav-bar">
 	<nav class="wrap nav" aria-label="Main">
 		<a href="/" class="logo">
-			<img src={logo.src} width={logo.width} height={logo.height} alt={t('nav.home')} />
+			<Logo label={t('nav.home')} />
 		</a>
 		<ul class="links">
-			<li><a href="/#projects">{t('nav.projects')}</a></li>
+			<li><a href="/projects">{t('nav.projects')}</a></li>
 			<li><a href="/about">{t('nav.about')}</a></li>
 			<li><a href="/contact">{t('nav.contact')}</a></li>
 		</ul>

@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import heroBg from '../assets/home/hero-bg.png';
-import heroFade from '../assets/home/hero-fade.png';
+import heroBg from '../assets/home/hero-sitting.jpg';
 import { useTranslations, type Lang, defaultLang } from '../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -9,7 +8,7 @@ const t = useTranslations(lang);
 ---
 
 <section class="hero">
-	<Image src={heroBg} alt="" class="bg" loading="eager" fetchpriority="high" widths={[800, 1440, 1734]} sizes="100vw" />
+	<Image src={heroBg} alt="" class="bg" loading="eager" fetchpriority="high" widths={[800, 1440, 1920, 2560]} sizes="(max-width: 768px) 1600px, max(100vw, 2104px)" />
 	<div class="content">
 		<div class="headings">
 			<h1>{t('hero.title')}</h1>
@@ -17,10 +16,9 @@ const t = useTranslations(lang);
 		</div>
 		<div class="buttons">
 			<a class="btn btn-primary" href="#projects">{t('hero.cta.work')}</a>
-			<a class="btn btn-outline" href="#">{t('hero.cta.cv')}</a>
+			<a class="btn btn-outline" href="/cv/CV-Reka-Vasarhelyi-Nagy.pdf" target="_blank" rel="noopener">{t('hero.cta.cv')}</a>
 		</div>
 	</div>
-	<Image src={heroFade} alt="" class="fade" />
 </section>
 
 <style>
@@ -36,22 +34,23 @@ const t = useTranslations(lang);
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		/* Matches the crop in the Figma frame (photo sits right of the text) */
-		object-position: 90% 16%;
+		/* Photo is wider than the hero: shift the crop so the person sits in the right half, clear of the text */
+		object-position: 45% 30%;
 	}
 
-	.fade {
+	/* Blends the bottom of the photo into the page background colour */
+	.hero::after {
+		content: '';
 		position: absolute;
-		top: 100%;
-		left: 0;
-		width: 100%;
-		height: 110px;
-		object-fit: cover;
+		inset: auto 0 0;
+		height: 260px;
+		background: linear-gradient(to bottom, transparent 0%, var(--color-bg) 100%);
 		pointer-events: none;
 	}
 
 	.content {
 		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -87,36 +86,6 @@ const t = useTranslations(lang);
 		gap: 15px;
 	}
 
-	.btn {
-		padding: 8px 15px;
-		border: 2px solid transparent;
-		border-radius: 30px;
-		font-family: var(--font-heading);
-		font-size: 24px;
-		text-decoration: none;
-		transition: background-color 0.2s, color 0.2s;
-	}
-
-	.btn-primary {
-		background: rgb(54 223 225 / 0.8);
-		color: var(--color-accent-ink);
-	}
-
-	.btn-primary:hover,
-	.btn-primary:focus-visible {
-		background: var(--color-accent);
-	}
-
-	.btn-outline {
-		border-color: rgb(54 223 225 / 0.6);
-		color: var(--color-accent);
-	}
-
-	.btn-outline:hover,
-	.btn-outline:focus-visible {
-		background: rgb(54 223 225 / 0.15);
-	}
-
 	@media (max-width: 1100px) {
 		.content {
 			margin-left: 120px;
@@ -139,7 +108,7 @@ const t = useTranslations(lang);
 		}
 
 		.bg {
-			object-position: 82% 30%;
+			object-position: 66% 30%;
 		}
 
 		.content {
@@ -154,10 +123,6 @@ const t = useTranslations(lang);
 
 		.headings p {
 			font-size: 18px;
-		}
-
-		.btn {
-			font-size: 20px;
 		}
 	}
 </style>

@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/logo.svg';
+import Logo from './Logo.astro';
 import { useTranslations, type Lang, defaultLang } from '../i18n/ui';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -9,10 +9,10 @@ const t = useTranslations(lang);
 <header class="header">
 	<nav class="nav" aria-label="Main">
 		<a href="/" class="logo">
-			<img src={logo.src} width={logo.width} height={logo.height} alt={t('nav.home')} />
+			<Logo label={t('nav.home')} />
 		</a>
 		<ul class="links">
-			<li><a href="/#projects">{t('nav.projects')}</a></li>
+			<li><a href="/projects">{t('nav.projects')}</a></li>
 			<li><a href="/about">{t('nav.about')}</a></li>
 			<li><a href="/contact">{t('nav.contact')}</a></li>
 		</ul>
@@ -20,18 +20,33 @@ const t = useTranslations(lang);
 </header>
 
 <style>
+	/* Fixed over the page; only the pill itself catches clicks */
 	.header {
-		position: absolute;
+		position: fixed;
 		inset: 0 0 auto;
-		z-index: 10;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		height: 105px;
+		padding-left: 42px;
+		pointer-events: none;
 	}
 
+	/* Glass pill from Figma (Portfolio 2027, node 1:253) */
 	.nav {
 		display: flex;
 		align-items: center;
 		gap: 26px;
-		height: 105px;
-		padding-left: 62px;
+		height: 55px;
+		padding: 0 22px 0 20px;
+		border: 1px solid rgb(255 255 255 / 0.33);
+		border-radius: 30px;
+		background: rgb(255 255 255 / 0.24);
+		box-shadow: 0 2px 12px 0 rgb(0 0 0 / 0.08);
+		/* Keeps the links readable when the page scrolls underneath */
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		pointer-events: auto;
 	}
 
 	.links {
@@ -54,10 +69,15 @@ const t = useTranslations(lang);
 	}
 
 	@media (max-width: 768px) {
-		.nav {
+		.header {
 			height: 72px;
-			padding-left: var(--gutter);
+			padding-left: 12px;
+		}
+
+		.nav {
 			gap: 20px;
+			height: 48px;
+			padding: 0 18px 0 16px;
 		}
 
 		.links {

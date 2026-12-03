@@ -1,11 +1,11 @@
 :root {
-	--color-bg: #000;
+	--color-bg: #010712;
 	--color-text: #fff;
 	--color-accent: #36dfe1;
 	--color-accent-ink: #071934;
 
-	--font-heading: Arial, Helvetica, sans-serif;
-	--font-body: Helvetica, Arial, sans-serif;
+	--font-heading: 'Inter Variable', Arial, sans-serif;
+	--font-body: 'Inter Variable', Helvetica, Arial, sans-serif;
 
 	--page-max: 1440px;
 	--content-max: 1142px;
@@ -37,4 +37,53 @@ img {
 
 a {
 	color: inherit;
+}
+
+/* Buttons (hero, home projects CTA). Hover: lift slightly with a stronger glow, like the project cards. */
+.btn {
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	display: inline-block;
+	padding: 8px 15px;
+	border: 2px solid transparent;
+	border-radius: 30px;
+	font-family: var(--font-heading);
+	font-size: 24px;
+	text-decoration: none;
+	box-shadow: 0 0 10px rgb(255 255 255 / 0.35);
+	transition:
+		transform 0.4s var(--ease),
+		box-shadow 0.4s var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+	transform: translateY(-3px);
+	box-shadow: 0 0 18px rgb(255 255 255 / 0.7);
+}
+
+.btn-primary {
+	background: var(--color-accent);
+	color: var(--color-accent-ink);
+}
+
+.btn-outline {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+	.btn {
+		font-size: 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: box-shadow 0.4s;
+	}
+
+	.btn:hover,
+	.btn:focus-visible {
+		transform: none;
+	}
 }
